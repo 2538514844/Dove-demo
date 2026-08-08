@@ -24,35 +24,39 @@
     <Adu:AduTransitioningContentControl TransitionMode="Right2LeftWithFade">
         <ScrollViewer Style="{StaticResource WScrollviewer}">
             <StackPanel Margin="32,24,32,24">
-                <!-- 页标题 -->
+                <!-- 标题（居中） -->
                 <TextBlock Text="自动回复" FontFamily="微软雅黑" FontSize="22" FontWeight="Bold"
-                           Foreground="#fff" Margin="0,0,0,18" />
+                           Foreground="#fff" HorizontalAlignment="Center" TextAlignment="Center" Margin="0,0,0,20" />
 
                 <!-- 卡片1：回复对象 -->
-                <Border CornerRadius="6" Background="#14ffffff" Padding="22,16">
+                <Border CornerRadius="6" Background="#14ffffff" Padding="24,18"
+                        Width="560" HorizontalAlignment="Center">
                     <StackPanel>
-                        <TextBlock Text="回复对象" FontSize="14" Foreground="#80ffffff" Margin="0,0,0,12" />
-                        <WrapPanel>
-                            <Adu:AduCheckBox Content="拍下未付款" Margin="0,0,28,10" />
-                            <Adu:AduCheckBox Content="拍下已付款" Margin="0,0,28,10" />
-                            <Adu:AduCheckBox Content="蓝旗用户" Margin="0,0,28,10" />
-                            <Adu:AduCheckBox Content="绿旗用户" Margin="0,0,28,10" />
+                        <TextBlock Text="回复对象" FontSize="14" Foreground="#80ffffff"
+                                   HorizontalAlignment="Center" TextAlignment="Center" Margin="0,0,0,14" />
+                        <WrapPanel HorizontalAlignment="Center">
+                            <Adu:AduCheckBox Content="拍下未付款" Margin="0,0,26,10" />
+                            <Adu:AduCheckBox Content="拍下已付款" Margin="0,0,26,10" />
+                            <Adu:AduCheckBox Content="蓝旗用户" Margin="0,0,26,10" />
+                            <Adu:AduCheckBox Content="绿旗用户" Margin="0,0,26,10" />
                         </WrapPanel>
                     </StackPanel>
                 </Border>
 
-                <!-- 卡片2：回复进度 -->
-                <Border CornerRadius="6" Background="#14ffffff" Padding="22,16" Margin="0,16,0,0">
+                <!-- 卡片2：回复进度（进度条拉长占满卡片宽度，右侧不留空白） -->
+                <Border CornerRadius="6" Background="#14ffffff" Padding="24,18"
+                        Width="560" HorizontalAlignment="Center" Margin="0,16,0,0">
                     <Adu:MetroProgressBar x:Name="Progress"
                                           Title="回复进度" Maximum="100" Value="0"
-                                          Width="460" HorizontalAlignment="Left" />
+                                          HorizontalAlignment="Stretch" />
                 </Border>
 
                 <!-- 卡片3：操作 -->
-                <Border CornerRadius="6" Background="#14ffffff" Padding="22,16" Margin="0,16,0,0">
-                    <StackPanel Orientation="Horizontal">
+                <Border CornerRadius="6" Background="#14ffffff" Padding="24,18"
+                        Width="560" HorizontalAlignment="Center" Margin="0,16,0,0">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                         <Button Style="{StaticResource NorBlueButton}" Content="启动回复" Click="BtnStartReply_Click" />
-                        <Button Style="{StaticResource NorBlueButton}" Content="启动脚本" Click="BtnStartScript_Click" Margin="8,0,0,0" />
+                        <Button Style="{StaticResource NorBlueButton}" Content="启动脚本" Click="BtnStartScript_Click" Margin="10,0,0,0" />
                     </StackPanel>
                 </Border>
             </StackPanel>

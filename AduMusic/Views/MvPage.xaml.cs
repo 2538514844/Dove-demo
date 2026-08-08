@@ -1,6 +1,7 @@
+using System;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Threading;
+using System.Windows.Media.Animation;
 
 namespace AduMusic.Views
 {
@@ -9,29 +10,19 @@ namespace AduMusic.Views
     /// </summary>
     public partial class MvPage : Page
     {
-        private DispatcherTimer _replyTimer;
-
         public MvPage()
         {
             InitializeComponent();
         }
 
-        // 启动回复：模拟回复进度从 0 走到 100
+        // 启动回复：进度条以缓动动画平滑推进到 100%（EaseOut：起步快、结尾慢，不卡顿）
         private void BtnStartReply_Click(object sender, RoutedEventArgs e)
         {
-            if (_replyTimer != null) return;
-            Progress.Value = 0;
-            _replyTimer = new DispatcherTimer { Interval = System.TimeSpan.FromMilliseconds(100) };
-            _replyTimer.Tick += (s, ev) =>
+            var anim = new DoubleAnimation(0, 100, TimeSpan.FromSeconds(1.8))
             {
-                Progress.Value += 2;
-                if (Progress.Value >= Progress.Maximum)
-                {
-                    _replyTimer.Stop();
-                    _replyTimer = null;
-                }
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
             };
-            _replyTimer.Start();
+            Progress.BeginAnimation(ProgressBar.ValueProperty, anim);
         }
 
         // 启动脚本：预留
