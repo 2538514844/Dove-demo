@@ -1,0 +1,74 @@
+<Page x:Class="AduMusic.Views.Home"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:controls="clr-namespace:AduMusic.Controls"
+      mc:Ignorable="d" 
+      d:DesignHeight="500" d:DesignWidth="800" Loaded="Page_Loaded" Unloaded="Page_Unloaded"
+      Title="Home">
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/AduMusic;component/Styles/Style.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/AduMusic;component/Styles/WButton.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/AduMusic;component/Styles/TabControl_Home.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/AduMusic;component/Styles/ScrollView.xaml"/>
+                <!-- 提供官方刷新图标 Icon_History -->
+                <ResourceDictionary Source="pack://application:,,,/AduMusic;component/Styles/Expander.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Page.Resources>
+    <Grid>
+        <ScrollViewer Style="{StaticResource WScrollviewer}">
+            <StackPanel>
+                <UniformGrid Columns="4" Margin="24,24,24,16">
+                    <StackPanel Margin="12">
+                        <controls:RingProgress x:Name="RingA" Width="100" Height="100" HorizontalAlignment="Center" />
+                        <Label Content="CPU占用" Foreground="#80ffffff" HorizontalAlignment="Center" Margin="0,12,0,0" FontSize="13" />
+                    </StackPanel>
+                    <StackPanel Margin="12">
+                        <controls:RingProgress x:Name="RingB" Width="100" Height="100" HorizontalAlignment="Center"
+                                               RingBrush="#0D9FE1" />
+                        <Label Content="GPU占用" Foreground="#80ffffff" HorizontalAlignment="Center" Margin="0,12,0,0" FontSize="13" />
+                    </StackPanel>
+                    <StackPanel Margin="12">
+                        <controls:RingProgress x:Name="RingC" Width="100" Height="100" HorizontalAlignment="Center"
+                                               RingBrush="#7ED321" />
+                        <Label Content="内存占用" Foreground="#80ffffff" HorizontalAlignment="Center" Margin="0,12,0,0" FontSize="13" />
+                    </StackPanel>
+                    <StackPanel Margin="12">
+                        <controls:RingProgress x:Name="RingD" Width="100" Height="100" HorizontalAlignment="Center"
+                                               RingBrush="#fff" />
+                        <Label Content="网络占用" Foreground="#80ffffff" HorizontalAlignment="Center" Margin="0,12,0,0" FontSize="13" />
+                    </StackPanel>
+                </UniformGrid>
+                <!-- emo 名句展示（一言 Hitokoto） -->
+                <Border Margin="24,0,24,24" CornerRadius="6" Background="#14ffffff">
+                    <StackPanel Margin="22,18">
+                        <TextBlock x:Name="TxtHitokoto"
+                                   Text=""
+                                   FontFamily="微软雅黑" FontSize="17" Foreground="#fff"
+                                   TextWrapping="Wrap" LineHeight="28" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+                            <TextBlock x:Name="TxtHitokotoFrom"
+                                       Text="" FontSize="13" Foreground="#80ffffff"
+                                       VerticalAlignment="Center" Margin="0,0,10,0" />
+                            <!-- 刷新图标按钮（官方 Icon_History）；加载中图标转圈 -->
+                            <Button x:Name="BtnRefresh" Style="{StaticResource SysButton}" Width="26" Height="26"
+                                    Background="Transparent" ToolTip="换一句" Click="BtnRefresh_Click">
+                                <Path x:Name="RefreshIcon" Data="{StaticResource Icon_History}"
+                                      Width="14" Height="14" Stretch="Uniform" Fill="#90ffffff"
+                                      RenderTransformOrigin="0.5,0.5">
+                                    <Path.RenderTransform>
+                                        <RotateTransform x:Name="RefreshSpin" />
+                                    </Path.RenderTransform>
+                                </Path>
+                            </Button>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>
